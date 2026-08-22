@@ -78,7 +78,7 @@ function Milestone({ achievement, index }: { achievement: typeof achievements[0]
       {/* Central Node */}
       <motion.div 
         style={{ boxShadow: glow, scale, opacity }}
-        className="absolute left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-black border-2 border-cyan-400 flex items-center justify-center z-20 will-change-transform"
+        className="absolute left-1/2 -translate-x-1/2 w-14 h-14 rounded-none pixel-border bg-black flex items-center justify-center z-20 will-change-transform"
       >
         <achievement.icon size={24} className="text-cyan-400" />
       </motion.div>
@@ -86,7 +86,7 @@ function Milestone({ achievement, index }: { achievement: typeof achievements[0]
       {/* Content Card */}
       <motion.div 
         style={{ y, scale, opacity, x: isEven ? -50 : 50, willChange: 'opacity, transform' }}
-        className={`w-[85%] md:w-[45%] glass p-8 rounded-3xl relative z-10 ${
+        className={`w-[85%] md:w-[45%] glass p-8 rounded-none pixel-border relative z-10 ${
           isEven ? 'mr-auto md:mr-[52%] text-right' : 'ml-auto md:ml-[52%] text-left'
         }`}
       >
@@ -95,10 +95,10 @@ function Milestone({ achievement, index }: { achievement: typeof achievements[0]
           isEven ? '-right-[calc(100%-2rem)] bg-gradient-to-l' : '-left-[calc(100%-2rem)]'
         }`} />
 
-        <span className="inline-block px-4 py-1.5 bg-white/10 rounded-full text-cyan-300 font-mono text-sm mb-4 backdrop-blur-md">
+        <span className="inline-block px-4 py-1.5 bg-white/10 rounded-none pixel-border text-cyan-300 font-pixel uppercase tracking-widest text-sm mb-4 backdrop-blur-md">
           {achievement.year}
         </span>
-        <h3 className="text-2xl md:text-4xl font-bold mb-4">{achievement.title}</h3>
+        <h3 className="text-2xl md:text-4xl font-pixel uppercase tracking-widest mb-4">{achievement.title}</h3>
         <p className="text-white/70 text-lg leading-relaxed">{achievement.description}</p>
       </motion.div>
     </div>
@@ -121,17 +121,17 @@ export default function Achievements() {
       <div className="container mx-auto px-6 relative z-10">
         
         <div className="flex justify-center mb-40">
-          <TextReveal text="My Journey." type="chars" className="text-5xl md:text-8xl font-bold tracking-tighter" />
+          <TextReveal text="My Journey." type="chars" className="text-5xl md:text-8xl font-pixel uppercase tracking-widest" />
         </div>
 
         <div className="relative max-w-6xl mx-auto flex flex-col">
           
           {/* Background Track Line */}
-          <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-1 bg-white/5 rounded-full" />
+          <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-1 bg-white/5 rounded-none" />
           
           {/* Scroll-Reactive Drawing Line */}
           <motion.div 
-            className="absolute top-0 left-1/2 -translate-x-1/2 w-1 bg-gradient-to-b from-cyan-400 via-blue-500 to-violet-500 origin-top rounded-full z-10"
+            className="absolute top-0 left-1/2 -translate-x-1/2 w-1 bg-gradient-to-b from-cyan-400 via-blue-500 to-violet-500 origin-top rounded-none z-10"
             style={{ height }}
           />
 

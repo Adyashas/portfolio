@@ -82,7 +82,7 @@ function ProjectImage({
 
   return (
     <motion.div
-      className="absolute inset-2 rounded-2xl overflow-hidden will-change-transform"
+      className="absolute inset-2 rounded-none pixel-border overflow-hidden will-change-transform"
       style={{ opacity, y, zIndex: total - idx }}
     >
       <motion.img 
@@ -125,7 +125,7 @@ function ProjectInfo({
       style={{ opacity, y, zIndex: total - idx }}
     >
       <span className="text-cyan-400 font-mono text-2xl mb-4">0{idx + 1}</span>
-      <h3 className="text-3xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-white/60 mb-6">
+      <h3 className="text-3xl md:text-5xl font-pixel uppercase tracking-widest bg-clip-text text-transparent bg-gradient-to-r from-white to-white/60 mb-6">
         {project.title}
       </h3>
       
@@ -135,18 +135,18 @@ function ProjectInfo({
       
       <div className="flex flex-wrap gap-3 mb-8">
         {project.tech.map(t => (
-          <span key={t} className="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-sm font-medium text-cyan-100/80 backdrop-blur-md">
+          <span key={t} className="px-4 py-1.5 rounded-none pixel-border bg-white/5 text-sm font-pixel uppercase tracking-widest text-cyan-100/80 backdrop-blur-md">
             {t}
           </span>
         ))}
       </div>
 
       <div className="flex gap-4 pointer-events-auto">
-        <a href={project.github} className="flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black font-semibold hover:scale-105 transition-transform">
+        <a href={project.github} className="flex items-center gap-2 px-6 py-3 rounded-none pixel-border bg-white text-black font-pixel uppercase tracking-widest hover:scale-105 transition-transform">
           <Code2 size={18} />
           GitHub
         </a>
-        <a href={project.demo} className="flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 hover:bg-white/10 transition-colors">
+        <a href={project.demo} className="flex items-center gap-2 px-6 py-3 rounded-none pixel-border border border-white/20 hover:bg-white/10 transition-colors font-pixel uppercase tracking-widest">
           <ExternalLink size={18} />
           Live Demo
         </a>
@@ -170,12 +170,12 @@ export default function Projects() {
         <div className="container mx-auto px-6 h-full flex flex-col justify-center relative">
           
           <div className="absolute top-10 md:top-20 left-6">
-            <TextReveal text="Selected Works" className="text-xl md:text-3xl font-bold tracking-widest uppercase text-white/50" />
+            <TextReveal text="Selected Works" className="text-xl md:text-3xl font-pixel tracking-widest uppercase text-white/50" />
           </div>
 
           <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-20 h-[70vh]">
             
-            <div className="w-full lg:w-[60%] h-full relative rounded-3xl overflow-hidden glass p-2">
+            <div className="w-full lg:w-[60%] h-full relative rounded-none pixel-border overflow-hidden glass p-2">
               {projects.map((project, idx) => (
                 <ProjectImage 
                   key={`img-${idx}`} 

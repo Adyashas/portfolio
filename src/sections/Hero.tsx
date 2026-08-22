@@ -63,7 +63,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.5, ease: 'easeOut', delay: 0.2 }}
-            className="text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tighter mb-6 text-white will-change-transform"
+            className="text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-pixel uppercase tracking-widest mb-6 text-white will-change-transform"
           >
             Hi, I'm Adyasha.
           </motion.h1>
@@ -72,7 +72,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.5, ease: 'easeOut', delay: 0.6 }}
-            className="text-xl md:text-3xl text-white/80 font-mono mb-12 tracking-wide max-w-2xl"
+            className="text-xl md:text-3xl text-white/80 font-pixel uppercase mb-12 tracking-widest max-w-2xl"
           >
             Computer Science Engineer • Developer • AI Enthusiast
           </motion.p>
@@ -81,7 +81,7 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.5, delay: 1, ease: 'easeOut' }}
-            className="glass px-8 py-5 rounded-3xl"
+            className="glass px-8 py-5 rounded-none pixel-border"
           >
             <p className="text-lg md:text-xl text-white/90 font-medium">
               I build intelligent, interactive and meaningful digital experiences.
@@ -96,7 +96,7 @@ export default function Hero() {
             onMouseMove={handleMouseMove}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
-            className={`relative w-full max-w-[280px] md:max-w-md lg:max-w-lg aspect-[3/4] rounded-[2rem] sm:rounded-[3rem] lg:rounded-[4rem] overflow-hidden cursor-crosshair transform-gpu shadow-xl`}
+            className={`relative w-full max-w-[280px] md:max-w-md lg:max-w-lg aspect-[3/4] rounded-none pixel-border overflow-hidden cursor-crosshair transform-gpu shadow-xl`}
           >
             {/* PIXELATED IMAGE (Default) */}
             <img 
@@ -131,7 +131,7 @@ export default function Hero() {
             )}
             
             {/* Retro border */}
-            <div className="absolute inset-0 rounded-[2rem] sm:rounded-[3rem] lg:rounded-[4rem] border-2 border-white/20 pointer-events-none z-30" />
+            <div className="absolute inset-0 border-4 border-white/10 pointer-events-none z-30" />
             
           </motion.div>
         </div>
@@ -144,8 +144,8 @@ export default function Hero() {
         animate={{ opacity: 1 }}
         transition={{ delay: 2, duration: 1 }}
       >
-        <span className="text-xs uppercase tracking-widest text-white/50">Scroll to Explore</span>
-        <div className="w-px h-24 bg-gradient-to-b from-cyan-400 to-transparent animate-pulse-line" />
+        <span className="text-sm font-pixel uppercase tracking-widest text-white/50">Scroll to Explore</span>
+        <div className="w-1 h-24 bg-gradient-to-b from-cyan-400 to-transparent animate-pulse-line" />
       </motion.div>
     </section>
   );

@@ -36,24 +36,24 @@ export default function Contact() {
         style={{ opacity, y, scale }}
         className="container mx-auto px-6 relative z-10 text-center flex flex-col items-center"
       >
-        <TextReveal text="Let's build something meaningful." type="words" className="text-5xl md:text-7xl lg:text-9xl font-bold tracking-tighter mb-8 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/40" />
+        <TextReveal text="Let's build something meaningful." type="words" className="text-5xl md:text-7xl lg:text-9xl font-pixel uppercase tracking-widest mb-8 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/40" />
 
         <div className="flex flex-col sm:flex-row gap-6 mt-12 flex-wrap justify-center">
-          <a href="mailto:adyasha.manipal@gmail.com" className="group relative px-8 py-4 rounded-full overflow-hidden glass hover:bg-white/10 transition-colors flex items-center gap-3">
+          <a href="mailto:adyasha.manipal@gmail.com" className="group relative px-8 py-4 rounded-none pixel-border overflow-hidden glass hover:bg-white/10 transition-colors flex items-center gap-3">
             <Mail className="text-cyan-400 group-hover:scale-110 transition-transform" />
-            <span className="font-medium text-lg">adyasha.manipal@gmail.com</span>
+            <span className="font-pixel text-lg">adyasha.manipal@gmail.com</span>
             <ArrowUpRight size={18} className="opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all absolute right-4" />
           </a>
           
-          <a href="tel:+919818862760" className="group relative px-8 py-4 rounded-full overflow-hidden glass hover:bg-white/10 transition-colors flex items-center gap-3">
+          <a href="tel:+919818862760" className="group relative px-8 py-4 rounded-none pixel-border overflow-hidden glass hover:bg-white/10 transition-colors flex items-center gap-3">
             <Users className="text-blue-400 group-hover:scale-110 transition-transform" />
-            <span className="font-medium text-lg">+91 9818862760</span>
+            <span className="font-pixel text-lg">+91 9818862760</span>
             <ArrowUpRight size={18} className="opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all absolute right-4" />
           </a>
 
-          <a href="https://github.com/Adyashas" target="_blank" rel="noreferrer" className="group relative px-8 py-4 rounded-full overflow-hidden glass hover:bg-white/10 transition-colors flex items-center gap-3">
+          <a href="https://github.com/Adyashas" target="_blank" rel="noreferrer" className="group relative px-8 py-4 rounded-none pixel-border overflow-hidden glass hover:bg-white/10 transition-colors flex items-center gap-3">
             <Code2 className="text-white group-hover:scale-110 transition-transform" />
-            <span className="font-medium text-lg">GitHub</span>
+            <span className="font-pixel text-lg">GitHub</span>
             <ArrowUpRight size={18} className="opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all absolute right-4" />
           </a>
         </div>
@@ -61,7 +61,7 @@ export default function Contact() {
 
       {/* Footer minimal text */}
       <motion.div 
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-sm text-white/30"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-sm text-white/30 font-pixel uppercase tracking-widest"
         style={{ opacity: useTransform(scrollYProgress, [0.8, 1], [0, 1]) }}
       >
         © {new Date().getFullYear()} Adyasha. All rights reserved.

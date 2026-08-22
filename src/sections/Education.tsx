@@ -53,11 +53,11 @@ export default function Education() {
     <section id="education" className="py-32 relative overflow-hidden z-10">
       <BotanicalOverlay density="medium" position="education" />
       <div className="container mx-auto px-6 relative z-10">
-        <TextReveal text="Experience & Education" className="text-4xl md:text-6xl font-bold mb-24 text-center tracking-tighter" />
+        <TextReveal text="Experience & Education" className="text-4xl md:text-6xl font-pixel uppercase tracking-widest mb-24 text-center" />
 
         <div className="max-w-4xl mx-auto relative">
           {/* Path line */}
-          <div className="absolute top-0 bottom-0 left-8 md:left-1/2 md:-translate-x-1/2 w-1 bg-white/10 rounded-full overflow-hidden">
+          <div className="absolute top-0 bottom-0 left-8 md:left-1/2 md:-translate-x-1/2 w-1 bg-white/10 rounded-none overflow-hidden">
             <motion.div 
               className="w-full h-full bg-gradient-to-b from-cyan-400 via-blue-500 to-violet-500 origin-top"
               initial={{ scaleY: 0 }}
@@ -72,7 +72,7 @@ export default function Education() {
               
               {/* Timeline Node */}
               <motion.div 
-                className="absolute left-8 md:left-1/2 -translate-x-1/2 w-12 h-12 rounded-full glass border border-white/20 flex items-center justify-center z-10 bg-black/50"
+                className="absolute left-8 md:left-1/2 -translate-x-1/2 w-12 h-12 rounded-none pixel-border border-2 border-white/20 flex items-center justify-center z-10 bg-black/50"
                 initial={{ scale: 0 }}
                 whileInView={{ scale: 1 }}
                 viewport={{ once: true }}
@@ -89,10 +89,10 @@ export default function Education() {
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 + index * 0.2, duration: 0.5 }}
               >
-                <div className="glass p-6 rounded-2xl hover:bg-white/5 transition-colors">
-                  <span className="text-cyan-300 font-mono text-sm mb-2 block">{item.year}</span>
-                  <h3 className="text-xl md:text-2xl font-bold mb-1">{item.degree}</h3>
-                  <h4 className="text-white/60 mb-4">{item.institution}</h4>
+                <div className="glass p-6 rounded-none pixel-border hover:bg-white/5 transition-colors">
+                  <span className="text-cyan-300 font-pixel text-sm mb-2 block">{item.year}</span>
+                  <h3 className="text-xl md:text-2xl font-pixel uppercase mb-1">{item.degree}</h3>
+                  <h4 className="text-white/60 mb-4 font-pixel">{item.institution}</h4>
                   <p className="text-white/80 text-sm leading-relaxed">{item.details}</p>
                 </div>
               </motion.div>

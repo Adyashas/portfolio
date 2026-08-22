@@ -20,7 +20,7 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           
           <div className="order-2 lg:order-1">
-            <TextReveal text="More than just code." className="text-5xl md:text-7xl font-bold mb-10 leading-tight tracking-tighter" />
+            <TextReveal text="More than just code." className="text-5xl md:text-7xl font-pixel uppercase mb-10 leading-tight tracking-widest" />
             
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -46,13 +46,13 @@ export default function About() {
               style={{ y }}
               whileHover={{ rotateY: 15, rotateX: -5, scale: 1.05 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              className="relative w-full max-w-lg aspect-[4/5] rounded-[3rem] overflow-hidden glass p-3 group will-change-transform"
+              className="relative w-full max-w-lg aspect-[4/5] rounded-none overflow-hidden glass pixel-border p-3 group will-change-transform"
             >
               <div className="absolute inset-0 bg-gradient-to-tr from-violet-500/30 to-cyan-500/30 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
               <img 
                 src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80" 
                 alt="Adyasha" 
-                className="w-full h-full object-cover rounded-[2.5rem] filter contrast-125 brightness-90 group-hover:scale-110 transition-transform duration-1000"
+                className="w-full h-full object-cover rounded-none filter contrast-125 brightness-90 group-hover:scale-110 transition-transform duration-1000"
               />
             </motion.div>
             

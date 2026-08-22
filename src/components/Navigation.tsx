@@ -54,7 +54,7 @@ export default function Navigation() {
             key={item.id}
             href={`#${item.id}`}
             className={cn(
-              'text-sm font-medium transition-colors relative',
+              'text-xl font-pixel uppercase transition-colors relative',
               activeSection === item.id ? 'text-white' : 'text-white/50 hover:text-white/80'
             )}
             onClick={(e) => {
@@ -66,7 +66,7 @@ export default function Navigation() {
             {activeSection === item.id && (
               <motion.div
                 layoutId="activeNav"
-                className="absolute -bottom-1 left-0 right-0 h-0.5 bg-white rounded-full"
+                className="absolute -bottom-2 left-0 right-0 h-1 bg-white"
                 transition={{ type: 'spring', stiffness: 300, damping: 30 }}
               />
             )}

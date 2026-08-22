@@ -1,15 +1,58 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 
-// Reusable SVG Paths for Elegant Botanical Elements
-const paths = {
-  // Delicate trailing vine with small leaves
-  vine: "M10 0 C 20 50, -10 150, 15 250 C 40 350, 0 450, 20 550 M15 50 Q 30 40, 25 20 M15 50 Q 0 40, 5 20 M0 150 Q -20 130, -10 100 M0 150 Q 20 130, 10 100 M10 250 Q 30 240, 25 220 M10 250 Q -10 240, -5 220 M15 350 Q 35 330, 25 300 M15 350 Q -5 330, 5 300 M10 450 Q 25 440, 20 420 M10 450 Q -5 440, 0 420",
-  // Sharp, elegant fern frond
-  fern: "M50 200 Q 50 100, 100 0 Q 60 50, 50 100 Q 40 50, 0 0 Q 50 100, 50 200 Z",
-  // Large tropical-style statement leaf (Monstera-esque silhouette)
-  largeLeaf: "M50 200 C 0 150, -20 50, 50 0 C 120 50, 100 150, 50 200 Z M50 200 Q 40 100, 50 0"
-};
+const VINE_MATRIX = [
+  [0,1,0,0,0,0],
+  [1,1,1,0,0,0],
+  [0,1,1,1,0,0],
+  [0,1,0,0,0,0],
+  [0,1,0,0,0,0],
+  [0,1,1,1,0,0],
+  [1,1,1,0,0,0],
+  [0,1,0,0,0,0],
+  [0,1,0,0,0,0],
+  [0,0,1,1,0,0],
+  [0,1,1,1,1,0],
+  [0,0,1,0,0,0],
+  [0,1,0,0,0,0]
+];
+
+const FERN_MATRIX = [
+  [0,0,1,1,0,0],
+  [0,1,1,1,1,0],
+  [1,1,0,0,1,1],
+  [0,1,1,1,1,0],
+  [0,0,1,1,0,0],
+  [0,1,1,1,1,0],
+  [1,1,0,0,1,1],
+  [0,1,1,1,1,0],
+  [0,0,1,1,0,0]
+];
+
+const LARGE_LEAF_MATRIX = [
+  [0,0,1,1,1,0,0],
+  [0,1,1,1,1,1,0],
+  [1,1,1,1,1,1,1],
+  [1,1,0,1,0,1,1],
+  [1,1,1,1,1,1,1],
+  [0,1,1,1,1,1,0],
+  [0,0,1,1,1,0,0],
+  [0,0,0,1,0,0,0]
+];
+
+function PixelShape({ matrix, className }: { matrix: number[][], className?: string }) {
+  const w = matrix[0].length * 10;
+  const h = matrix.length * 10;
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className={`fill-current ${className}`}>
+      {matrix.map((row, y) => 
+        row.map((cell, x) => 
+          cell === 1 ? <rect key={`${x}-${y}`} x={x * 10} y={y * 10} width="10" height="10" /> : null
+        )
+      )}
+    </svg>
+  );
+}
 
 interface OverlayProps {
   density: 'sparse' | 'medium' | 'dense' | 'particles';
@@ -35,12 +78,8 @@ export function BotanicalOverlay({ density, position }: OverlayProps) {
       <motion.div style={{ y: yBack }} className="absolute inset-0 opacity-20 blur-[2px] text-[#0a1811]">
         {density !== 'particles' && (
           <>
-            <svg viewBox="0 0 100 600" className="absolute top-[-10%] left-[-2%] w-32 h-[800px] animate-leaf-sway fill-none stroke-current stroke-2">
-              <path d={paths.vine} />
-            </svg>
-            <svg viewBox="0 0 100 600" className="absolute top-[20%] right-[-5%] w-48 h-[1000px] -scale-x-100 animate-leaf-float fill-none stroke-current stroke-2">
-              <path d={paths.vine} />
-            </svg>
+            <PixelShape matrix={VINE_MATRIX} className="absolute top-[-10%] left-[-2%] w-32 h-auto animate-leaf-sway" />
+            <PixelShape matrix={VINE_MATRIX} className="absolute top-[20%] right-[-5%] w-48 h-auto -scale-x-100 animate-leaf-float" />
           </>
         )}
       </motion.div>
@@ -49,12 +88,8 @@ export function BotanicalOverlay({ density, position }: OverlayProps) {
       <motion.div style={{ y: yMid }} className="absolute inset-0 opacity-40 text-[#122b1e]">
         {(density === 'medium' || density === 'dense') && (
           <>
-            <svg viewBox="0 0 100 200" className="absolute bottom-[-5%] left-[-5%] w-64 h-96 rotate-[30deg] animate-leaf-sway fill-current">
-              <path d={paths.fern} />
-            </svg>
-            <svg viewBox="0 0 100 200" className="absolute top-[-10%] right-[-2%] w-48 h-72 rotate-[150deg] animate-leaf-float fill-current">
-              <path d={paths.fern} />
-            </svg>
+            <PixelShape matrix={FERN_MATRIX} className="absolute bottom-[-5%] left-[-5%] w-64 h-auto rotate-[30deg] animate-leaf-sway" />
+            <PixelShape matrix={FERN_MATRIX} className="absolute top-[-10%] right-[-2%] w-48 h-auto rotate-[150deg] animate-leaf-float" />
           </>
         )}
         
@@ -81,19 +116,13 @@ export function BotanicalOverlay({ density, position }: OverlayProps) {
       <motion.div style={{ y: yFront }} className="absolute inset-0 opacity-80 text-[#07160e]">
         {density === 'dense' && (
           <>
-            <svg viewBox="0 0 100 200" className="absolute bottom-[-10%] right-[-5%] w-96 h-[500px] -rotate-45 animate-leaf-sway fill-current">
-              <path d={paths.largeLeaf} />
-            </svg>
-            <svg viewBox="0 0 100 200" className="absolute top-[-5%] left-[-10%] w-72 h-[400px] rotate-45 animate-leaf-float fill-current">
-              <path d={paths.largeLeaf} />
-            </svg>
+            <PixelShape matrix={LARGE_LEAF_MATRIX} className="absolute bottom-[-10%] right-[-5%] w-96 h-auto -rotate-45 animate-leaf-sway" />
+            <PixelShape matrix={LARGE_LEAF_MATRIX} className="absolute top-[-5%] left-[-10%] w-72 h-auto rotate-45 animate-leaf-float" />
           </>
         )}
         
         {position === 'hero' && (
-          <svg viewBox="0 0 100 600" className="absolute top-[-5%] right-[5%] w-24 h-[500px] animate-leaf-float fill-none stroke-current stroke-[1.5] opacity-50 text-[#193a28]">
-            <path d={paths.vine} />
-          </svg>
+          <PixelShape matrix={VINE_MATRIX} className="absolute top-[-5%] right-[5%] w-24 h-auto animate-leaf-float opacity-50 text-[#193a28]" />
         )}
       </motion.div>
 
