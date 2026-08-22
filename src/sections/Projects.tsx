@@ -28,6 +28,38 @@ const projects = [
     image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80',
     github: '#',
     demo: '#'
+  },
+  {
+    title: 'ELARA - Context-Aware Engine',
+    description: 'ELARA is an explainable, context-aware recommendation engine powered by Large Language Models and Retrieval-Augmented Generation (RAG). Provides transparent recommendations using semantic retrieval and natural language reasoning.',
+    tech: ['LLMs', 'RAG', 'Semantic Retrieval', 'Natural Language Reasoning'],
+    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80',
+    github: 'https://github.com/Adyashas/ELARA',
+    demo: '#'
+  },
+  {
+    title: 'LexAI - Legal Assistant',
+    description: 'Agentic Legal Rights & Guidance Assistant using Hybrid RAG. Empowers users with context-aware, easy-to-understand legal information and automated guidance.',
+    tech: ['Python', 'Hybrid RAG', 'Agentic AI', 'Legal Tech'],
+    image: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80',
+    github: 'https://github.com/Adyashas/LexAI',
+    demo: '#'
+  },
+  {
+    title: 'Hangman Game',
+    description: 'A modern Hangman game built with HTML, CSS, and JavaScript featuring SVG animations, responsive design, and an interactive keyboard.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'SVG Animations'],
+    image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&q=80',
+    github: 'https://github.com/Adyashas/Hangman-Game',
+    demo: '#'
+  },
+  {
+    title: 'Cafe-Hop',
+    description: 'A modern web application built with TypeScript, designed to help users discover, review, and hop between local cafes with an elegant and interactive user interface.',
+    tech: ['TypeScript', 'Web App', 'UI/UX'],
+    image: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80',
+    github: 'https://github.com/Adyashas/Cafe-Hop',
+    demo: '#'
   }
 ];
 
@@ -148,7 +180,7 @@ export default function Projects() {
   });
 
   return (
-    <section id="projects" ref={containerRef} className="h-[400vh] relative z-10">
+    <section id="projects" ref={containerRef} className="h-[800vh] relative z-10">
       <div className="sticky top-0 h-screen w-full flex flex-col justify-center overflow-hidden">
         <BotanicalOverlay density="sparse" position="projects" />
         <div className="container mx-auto px-6 h-full flex flex-col justify-center relative">
