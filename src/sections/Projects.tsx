@@ -14,22 +14,6 @@ const projects = [
     demo: '#'
   },
   {
-    title: 'Automated Resume Screening',
-    description: 'NLP-based screening system using Transformers for automated candidate analysis. Developed a hybrid model (TF-IDF + BERT) and an XAI dashboard with PCA visualizations for interpretability.',
-    tech: ['Python', 'Streamlit', 'Transformers', 'BERT', 'NLP'],
-    image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80',
-    github: '#',
-    demo: '#'
-  },
-  {
-    title: 'X-ray Bone Fracture Detection',
-    description: 'Lightweight MobileNetV2-based DL model to classify X-ray images as fractured or normal. Integrated Grad-CAM to produce interpretable heatmaps highlighting fracture regions for clinical trust.',
-    tech: ['Deep Learning', 'MobileNetV2', 'Grad-CAM', 'Python'],
-    image: 'https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&q=80',
-    github: '#',
-    demo: '#'
-  },
-  {
     title: 'QuizMUJ - Real-Time LMS',
     description: 'Full-stack role-based examination platform. Features a real-time Live Exam Room with Socket.io, browser tab-switch monitoring for proctoring, admin dashboards, and CSV bulk uploads.',
     tech: ['Node.js', 'Express', 'MongoDB', 'Socket.io', 'Docker'],
@@ -170,7 +154,7 @@ export default function Projects() {
         <div className="container mx-auto px-6 h-full flex flex-col justify-center relative">
           
           <div className="absolute top-10 md:top-20 left-6">
-            <TextReveal text="Selected Works" className="text-xl md:text-3xl font-pixel tracking-widest uppercase text-white/50" />
+            <TextReveal text="Programs" className="text-xl md:text-3xl font-pixel tracking-widest uppercase text-white/50" />
           </div>
 
           <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-20 h-[70vh]">

@@ -8,6 +8,7 @@ const navItems = [
   { name: 'Experience', id: 'education' },
   { name: 'Skills', id: 'skills' },
   { name: 'Projects', id: 'projects' },
+  { name: 'Research', id: 'research' },
   { name: 'Achievements', id: 'achievements' },
   { name: 'Contact', id: 'contact' },
 ];

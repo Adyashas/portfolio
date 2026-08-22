@@ -1,22 +1,10 @@
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { useRef } from 'react';
-import { Trophy, Star, BookOpen } from 'lucide-react';
+import { Trophy, Star } from 'lucide-react';
 import TextReveal from '../components/TextReveal';
 import { BotanicalOverlay } from '../components/Botanical';
 
 const achievements = [
-  {
-    year: '2026',
-    title: 'Springer LNNS: PM2.5 Forecasting',
-    description: 'Research paper "Short-Term PM2.5 Forecasting Using Machine Learning" accepted at SCI-2026 (8th International Conference on Smart Computing and Informatics).',
-    icon: BookOpen,
-  },
-  {
-    year: '2026',
-    title: 'Springer LNNS: Cold-Chain Waste Prevention',
-    description: 'Research paper "Optimizing Cold-Chain Waste Prevention: An Interpretable AI Framework with Economic Impact Analysis" accepted at SCI-2026.',
-    icon: BookOpen,
-  },
   {
     year: '2026',
     title: 'Amazon ML Summer School',

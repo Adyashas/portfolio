@@ -51,12 +51,12 @@ export default function Skills() {
               {/* Central Category Node */}
               <motion.div 
                 className={cn(
-                  "w-24 h-24 md:w-32 md:h-32 rounded-none pixel-border flex items-center justify-center glass cursor-pointer relative z-10 transition-transform duration-300 animate-float",
+                  "w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center glass cursor-pointer relative z-10 transition-transform duration-300 animate-float border-2 border-white/10",
                   hoveredCategory === category.title ? "scale-110" : ""
                 )}
                 style={{ animationDelay: `${idx * 0.5}s` }}
               >
-                <div className={cn("absolute inset-0 opacity-20 bg-gradient-to-r transition-opacity duration-300", category.color, hoveredCategory === category.title ? "opacity-60" : "")} />
+                <div className={cn("absolute inset-0 rounded-full opacity-20 bg-gradient-to-r transition-opacity duration-300", category.color, hoveredCategory === category.title ? "opacity-60" : "")} />
                 <span className="font-pixel uppercase text-center text-sm md:text-base px-2 z-10 tracking-wider">{category.title}</span>
               </motion.div>
 
@@ -74,7 +74,7 @@ export default function Skills() {
                   return (
                     <motion.div
                       key={skill}
-                      className="absolute top-1/2 left-1/2 glass pixel-border px-3 py-1 rounded-none text-xs md:text-sm whitespace-nowrap"
+                      className="absolute top-1/2 left-1/2 glass border border-white/10 px-3 py-1 rounded-full text-xs md:text-sm whitespace-nowrap"
                       initial={{ x: "-50%", y: "-50%" }}
                       animate={
                         hoveredCategory === category.title 
