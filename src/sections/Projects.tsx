@@ -5,34 +5,42 @@ import TextReveal from '../components/TextReveal';
 
 const projects = [
   {
-    title: 'Indian Stock Market Prediction Web Application',
-    description: 'An advanced web application utilizing machine learning models to analyze and predict trends in the Indian stock market. Features real-time data visualization and sentiment analysis.',
-    tech: ['Python', 'Machine Learning', 'Streamlit', 'Data Analysis'],
-    image: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80',
-    github: '#',
-    demo: '#'
-  },
-  {
-    title: 'AI Research Platform',
-    description: 'A comprehensive platform designed to facilitate AI research, allowing researchers to run models, track experiments, and share results collaboratively.',
-    tech: ['React', 'Python', 'Generative AI', 'SQL'],
+    title: 'Helix – Multi-Agent Platform',
+    description: 'Built a multi-agent software engineering platform with an orchestrator for parallel agent execution, approval workflows, and persistent state. Automated project planning, code generation, and debugging.',
+    tech: ['LangGraph', 'FastAPI', 'React', 'Docker', 'PostgreSQL', 'Qdrant'],
     image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&q=80',
     github: '#',
     demo: '#'
   },
   {
-    title: 'Interactive Fruit Ninja (Computer Vision)',
-    description: 'A computer vision-based game where players use hand gestures captured via webcam to slice virtual fruits. Built using OpenCV and MediaPipe.',
-    tech: ['Python', 'OpenCV', 'MediaPipe', 'C++'],
-    image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80',
+    title: 'Automated Resume Screening',
+    description: 'NLP-based screening system using Transformers for automated candidate analysis. Developed a hybrid model (TF-IDF + BERT) and an XAI dashboard with PCA visualizations for interpretability.',
+    tech: ['Python', 'Streamlit', 'Transformers', 'BERT', 'NLP'],
+    image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80',
     github: '#',
     demo: '#'
   },
   {
-    title: 'Intelligent Chatbot',
-    description: 'A context-aware chatbot capable of answering domain-specific queries, integrated with advanced NLP techniques for natural conversation flow.',
-    tech: ['Python', 'NLP', 'Machine Learning', 'API'],
-    image: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80',
+    title: 'X-ray Bone Fracture Detection',
+    description: 'Lightweight MobileNetV2-based DL model to classify X-ray images as fractured or normal. Integrated Grad-CAM to produce interpretable heatmaps highlighting fracture regions for clinical trust.',
+    tech: ['Deep Learning', 'MobileNetV2', 'Grad-CAM', 'Python'],
+    image: 'https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&q=80',
+    github: '#',
+    demo: '#'
+  },
+  {
+    title: 'QuizMUJ - Real-Time LMS',
+    description: 'Full-stack role-based examination platform. Features a real-time Live Exam Room with Socket.io, browser tab-switch monitoring for proctoring, admin dashboards, and CSV bulk uploads.',
+    tech: ['Node.js', 'Express', 'MongoDB', 'Socket.io', 'Docker'],
+    image: 'https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&q=80',
+    github: '#',
+    demo: '#'
+  },
+  {
+    title: 'Web Accessibility Analyzer',
+    description: 'WCAG 2.1-compliant web app to detect accessibility issues. Built a headless DOM crawler and rule-based system to detect contrast, ARIA, and navigation issues with a scoring algorithm.',
+    tech: ['DOM Crawler', 'JavaScript', 'Web Accessibility'],
+    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80',
     github: '#',
     demo: '#'
   }

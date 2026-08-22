@@ -5,29 +5,24 @@ import TextReveal from '../components/TextReveal';
 
 const skillCategories = [
   {
-    title: 'Programming',
-    skills: ['Python', 'C', 'C++', 'Java'],
+    title: 'Languages',
+    skills: ['C', 'C++', 'Java', 'Python', 'Kotlin', 'XML', 'JavaScript', 'SQL', 'HTML5', 'CSS'],
     color: 'from-blue-400 to-cyan-400'
   },
   {
-    title: 'Development',
-    skills: ['HTML', 'CSS', 'JavaScript', 'Streamlit'],
+    title: 'Technologies & Tools',
+    skills: ['ReactJS', 'Docker', 'Power BI', 'Oracle Database', 'Git', 'GitHub', 'Android Studio', 'Linux', 'Windows', 'AWS'],
     color: 'from-violet-400 to-purple-400'
   },
   {
-    title: 'Database',
-    skills: ['SQL', 'RDBMS', 'Oracle Database'],
-    color: 'from-emerald-400 to-teal-400'
-  },
-  {
-    title: 'Core CS',
-    skills: ['Data Structures', 'Algorithms', 'OOP', 'Operating Systems'],
-    color: 'from-orange-400 to-red-400'
-  },
-  {
-    title: 'AI / Data',
-    skills: ['Machine Learning', 'Generative AI', 'Data Analysis'],
+    title: 'Domains & Concepts',
+    skills: ['Machine Learning', 'Predictive Analytics', 'Computer Vision', 'NLP', 'SDLC', 'Debugging', 'Unit Testing', 'Modular Design'],
     color: 'from-pink-400 to-rose-400'
+  },
+  {
+    title: 'Soft Skills',
+    skills: ['Problem-solving', 'Team collaboration', 'Agile Methodology', 'Adaptability', 'French (A2)'],
+    color: 'from-emerald-400 to-teal-400'
   }
 ];
 

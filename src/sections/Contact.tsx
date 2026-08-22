@@ -36,20 +36,20 @@ export default function Contact() {
       >
         <TextReveal text="Let's build something meaningful." type="words" className="text-5xl md:text-7xl lg:text-9xl font-bold tracking-tighter mb-8 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/40" />
 
-        <div className="flex flex-col sm:flex-row gap-6 mt-12">
-          <a href="mailto:contact@example.com" className="group relative px-8 py-4 rounded-full overflow-hidden glass hover:bg-white/10 transition-colors flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row gap-6 mt-12 flex-wrap justify-center">
+          <a href="mailto:adyasha.manipal@gmail.com" className="group relative px-8 py-4 rounded-full overflow-hidden glass hover:bg-white/10 transition-colors flex items-center gap-3">
             <Mail className="text-cyan-400 group-hover:scale-110 transition-transform" />
-            <span className="font-medium text-lg">Email Me</span>
+            <span className="font-medium text-lg">adyasha.manipal@gmail.com</span>
             <ArrowUpRight size={18} className="opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all absolute right-4" />
           </a>
           
-          <a href="#" className="group relative px-8 py-4 rounded-full overflow-hidden glass hover:bg-white/10 transition-colors flex items-center gap-3">
+          <a href="tel:+919818862760" className="group relative px-8 py-4 rounded-full overflow-hidden glass hover:bg-white/10 transition-colors flex items-center gap-3">
             <Users className="text-blue-400 group-hover:scale-110 transition-transform" />
-            <span className="font-medium text-lg">LinkedIn</span>
+            <span className="font-medium text-lg">+91 9818862760</span>
             <ArrowUpRight size={18} className="opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all absolute right-4" />
           </a>
 
-          <a href="#" className="group relative px-8 py-4 rounded-full overflow-hidden glass hover:bg-white/10 transition-colors flex items-center gap-3">
+          <a href="https://github.com/Adyashas" target="_blank" rel="noreferrer" className="group relative px-8 py-4 rounded-full overflow-hidden glass hover:bg-white/10 transition-colors flex items-center gap-3">
             <Code2 className="text-white group-hover:scale-110 transition-transform" />
             <span className="font-medium text-lg">GitHub</span>
             <ArrowUpRight size={18} className="opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all absolute right-4" />

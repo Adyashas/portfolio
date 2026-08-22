@@ -5,6 +5,7 @@ import { cn } from '../utils/cn';
 const navItems = [
   { name: 'Home', id: 'hero' },
   { name: 'About', id: 'about' },
+  { name: 'Experience', id: 'education' },
   { name: 'Skills', id: 'skills' },
   { name: 'Projects', id: 'projects' },
   { name: 'Achievements', id: 'achievements' },

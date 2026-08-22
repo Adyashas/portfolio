@@ -6,27 +6,33 @@ import TextReveal from '../components/TextReveal';
 const achievements = [
   {
     year: '2026',
-    title: 'PwC Launchpad Program',
-    description: 'Selected to participate in the prestigious PwC Launchpad program, focusing on advanced technological solutions and business consulting.',
+    title: 'Springer LNNS: PM2.5 Forecasting',
+    description: 'Research paper "Short-Term PM2.5 Forecasting Using Machine Learning" accepted at SCI-2026 (8th International Conference on Smart Computing and Informatics).',
+    icon: BookOpen,
+  },
+  {
+    year: '2026',
+    title: 'Springer LNNS: Cold-Chain Waste Prevention',
+    description: 'Research paper "Optimizing Cold-Chain Waste Prevention: An Interpretable AI Framework with Economic Impact Analysis" accepted at SCI-2026.',
+    icon: BookOpen,
+  },
+  {
+    year: '2026',
+    title: 'Amazon ML Summer School',
+    description: 'Selected for Amazon\'s flagship ML program covering Deep Learning, LLMs, Generative AI, NLP, and Reinforcement Learning.',
     icon: Star,
   },
   {
-    year: '2024',
+    year: '2026',
+    title: 'PwC Advisory Launchpad',
+    description: 'Data Analytics Program covering GenAI, SQL, Cloud Technologies, ETL, BI, and Enterprise Data Systems.',
+    icon: Star,
+  },
+  {
+    year: '2024 & 2025',
     title: 'Smart India Hackathon',
-    description: 'Shortlisted for the internal round for innovative problem-solving and technical implementation.',
+    description: 'Qualified at College level, ranked among the top 50 out of 300+ teams. Idea pre-incubated by the college E-Cell.',
     icon: Trophy,
-  },
-  {
-    year: '2024',
-    title: 'NPTEL Certification',
-    description: 'Data Structures and Algorithms using Java — Elite certification, demonstrating strong foundational knowledge.',
-    icon: Award,
-  },
-  {
-    year: 'Academic',
-    title: 'Class X — CBSE',
-    description: 'Secured 98.6% overall, reflecting consistent academic excellence.',
-    icon: BookOpen,
   }
 ];
 

@@ -1,20 +1,48 @@
 import { motion } from 'framer-motion';
-import { GraduationCap, Book } from 'lucide-react';
+import { GraduationCap, Book, Briefcase, Code } from 'lucide-react';
 import TextReveal from '../components/TextReveal';
 
 const educationList = [
   {
-    degree: 'B.Tech / Computer Science Engineering',
-    institution: 'University Name (Replace)',
-    year: '2023 - 2027',
-    details: 'Focusing on core computer science fundamentals, AI, and practical software engineering.',
+    degree: 'Generative AI Intern',
+    institution: 'Sopra Steria',
+    year: 'May 2026 - Jul 2026',
+    details: 'Implemented a RAG pipeline using LangChain, vector search, and LLMs. Developed a multi-agent AI workflow using LangGraph to orchestrate specialized agents for retrieval, reasoning, and response generation.',
+    icon: Code,
+  },
+  {
+    degree: 'Healthcare Research Analytics Intern',
+    institution: 'WNS Global Services',
+    year: 'May 2026 - Jun 2026',
+    details: 'Analyzed healthcare datasets to identify trends and generate insights. Applied Python, SQL, and data analytics techniques to automate reporting and improve efficiency.',
+    icon: Briefcase,
+  },
+  {
+    degree: 'Information Technology Intern',
+    institution: 'NHPC Ltd.',
+    year: 'Dec 2025 - Jan 2026',
+    details: 'Explored ERP systems, BI tools, and SIEM solutions. Gained hands-on experience in software debugging, testing, and data security practices.',
+    icon: Briefcase,
+  },
+  {
+    degree: 'B.S. in Data Science and Applications',
+    institution: 'IIT Madras',
+    year: 'Jul 2024 - Present',
+    details: 'Relevant Coursework: Data Science, Machine Learning, Python Programming, Statistics, Linear Algebra, Business Analytics.',
     icon: GraduationCap,
   },
   {
-    degree: 'High School / Class XII',
-    institution: 'School Name (Replace)',
+    degree: 'B.Tech. in Computer Science and Engineering',
+    institution: 'Manipal University Jaipur',
+    year: 'Jul 2023 - Jul 2027',
+    details: 'CGPA: 8.05/10. Core focus on computer science fundamentals, AI, and software engineering.',
+    icon: GraduationCap,
+  },
+  {
+    degree: 'Class XII & X (CBSE)',
+    institution: 'High School',
     year: '2021 - 2023',
-    details: 'Science stream with a strong foundation in Mathematics and Physics.',
+    details: 'Secured 98.6% in Class X (2021) and completed Class XII (2023) with a strong foundation in Science and Mathematics.',
     icon: Book,
   }
 ];
@@ -23,7 +51,7 @@ export default function Education() {
   return (
     <section id="education" className="py-32 relative z-10">
       <div className="container mx-auto px-6">
-        <TextReveal text="Education Path" className="text-4xl md:text-6xl font-bold mb-24 text-center tracking-tighter" />
+        <TextReveal text="Experience & Education" className="text-4xl md:text-6xl font-bold mb-24 text-center tracking-tighter" />
 
         <div className="max-w-4xl mx-auto relative">
           {/* Path line */}

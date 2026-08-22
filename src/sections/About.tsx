@@ -28,13 +28,13 @@ export default function About() {
               className="space-y-8 text-xl text-white/70 font-light leading-relaxed"
             >
               <p>
-                I am a Computer Science Engineering student with a profound interest in software development, AI, data, and building useful products.
+                I am a Computer Science Engineering student specializing in Data Science, AI, and full-stack development, driven by a passion for building intelligent systems that solve real-world problems.
               </p>
               <p>
-                My journey is driven by a curiosity to understand how intelligent systems can solve real-world problems. Whether it's training machine learning models or crafting pixel-perfect interfaces, I focus on the intersection of logic and creativity.
+                My experience spans across developing multi-agent AI workflows, optimizing RAG pipelines, and building end-to-end web applications. Whether I'm crafting predictive ML models or designing pixel-perfect user interfaces, I focus on the intersection of analytical logic and creative engineering.
               </p>
               <p>
-                When I'm not writing code, I'm exploring the latest in Generative AI, analyzing complex datasets, or conceptualizing my next digital venture.
+                Currently pursuing dual degrees at Manipal University Jaipur and IIT Madras, I'm always exploring the latest in Generative AI, natural language processing, and robust software architecture to build the next generation of digital products.
               </p>
             </motion.div>
           </div>
