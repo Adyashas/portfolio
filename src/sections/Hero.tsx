@@ -108,7 +108,7 @@ export default function Hero() {
                 (e.target as HTMLImageElement).src = '/profile.jpg';
               }}
               className="absolute inset-0 w-full h-full object-cover"
-              style={{ transform: 'scale(1.08) translate(0px, 30px)' }}
+              style={{ transform: 'scale(0.99) translate(-4px, 28px)' }}
             />
             
             {/* ORIGINAL IMAGE (Revealed on hover inside circle) */}
@@ -128,7 +128,6 @@ export default function Hero() {
                   }}
                   alt="Adyasha Original" 
                   className="w-full h-full object-cover"
-                  style={{ transform: 'scale(1.08) translate(0px, 30px)' }}
                 />
               </motion.div>
             )}
