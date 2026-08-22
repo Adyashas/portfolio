@@ -50,7 +50,7 @@ export default function Hero() {
   };
 
   // Mask string using useMotionTemplate for robust Framer Motion string interpolation
-  const maskImage = useMotionTemplate`radial-gradient(circle 70px at ${smoothX}px ${smoothY}px, black 0%, black 85%, transparent 100%)`;
+  const maskImage = useMotionTemplate`radial-gradient(circle 120px at ${smoothX}px ${smoothY}px, black 0%, black 85%, transparent 100%)`;
 
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden z-10">
