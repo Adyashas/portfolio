@@ -81,13 +81,15 @@ function ProjectImage({
   const start = idx / total;
   const end = (idx + 1) / total;
   
+  const margin = (1 / total) * 0.2;
+  
   const opacity = useTransform(progress, 
-    [clamp(start - 0.1), clamp(start), clamp(end - 0.05), clamp(end)], 
+    [clamp(start - margin), clamp(start), clamp(end - margin), clamp(end)], 
     [0, 1, 1, 0]
   );
 
   const y = useTransform(progress,
-    [clamp(start - 0.1), clamp(start)],
+    [clamp(start - margin), clamp(start)],
     [100, 0]
   );
 
@@ -126,12 +128,14 @@ function ProjectInfo({
   const start = idx / total;
   const end = (idx + 1) / total;
   
+  const margin = (1 / total) * 0.2;
+  
   const opacity = useTransform(progress, 
-    [clamp(start - 0.05), clamp(start + 0.05), clamp(end - 0.1), clamp(end)], 
+    [clamp(start - margin), clamp(start + margin), clamp(end - margin), clamp(end)], 
     [0, 1, 1, 0]
   );
   const y = useTransform(progress,
-    [clamp(start - 0.05), clamp(start + 0.05), clamp(end - 0.1), clamp(end)],
+    [clamp(start - margin), clamp(start + margin), clamp(end - margin), clamp(end)],
     [50, 0, 0, -50]
   );
 
