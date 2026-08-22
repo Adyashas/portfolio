@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { ExternalLink, Code2 } from 'lucide-react';
 import TextReveal from '../components/TextReveal';
+import { BotanicalOverlay } from '../components/Botanical';
 
 const projects = [
   {
@@ -165,7 +166,7 @@ export default function Projects() {
   return (
     <section id="projects" ref={containerRef} className="h-[400vh] relative z-10">
       <div className="sticky top-0 h-screen w-full flex flex-col justify-center overflow-hidden">
-        
+        <BotanicalOverlay density="sparse" position="projects" />
         <div className="container mx-auto px-6 h-full flex flex-col justify-center relative">
           
           <div className="absolute top-10 md:top-20 left-6">

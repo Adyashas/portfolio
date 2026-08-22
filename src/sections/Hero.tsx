@@ -1,9 +1,8 @@
-import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useMotionTemplate } from 'framer-motion';
 import { useState, useRef, useEffect } from 'react';
-
+import { BotanicalOverlay } from '../components/Botanical';
 
 export default function Hero() {
-  const [isHovered, setIsHovered] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -40,13 +39,11 @@ export default function Hero() {
 
   const handleMouseEnter = () => {
     if (isMobile) return;
-    setIsHovered(true);
     maskOpacity.set(1);
   };
 
   const handleMouseLeave = () => {
     if (isMobile) return;
-    setIsHovered(false);
     maskOpacity.set(0);
     mouseX.set(250);
     mouseY.set(250);
@@ -57,6 +54,7 @@ export default function Hero() {
 
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden z-10">
+      <BotanicalOverlay density="sparse" position="hero" />
       <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center h-full">
         
         {/* LEFT: Text Content */}

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { GraduationCap, Book, Briefcase, Code } from 'lucide-react';
 import TextReveal from '../components/TextReveal';
+import { BotanicalOverlay } from '../components/Botanical';
 
 const educationList = [
   {
@@ -49,8 +50,9 @@ const educationList = [
 
 export default function Education() {
   return (
-    <section id="education" className="py-32 relative z-10">
-      <div className="container mx-auto px-6">
+    <section id="education" className="py-32 relative overflow-hidden z-10">
+      <BotanicalOverlay density="medium" position="education" />
+      <div className="container mx-auto px-6 relative z-10">
         <TextReveal text="Experience & Education" className="text-4xl md:text-6xl font-bold mb-24 text-center tracking-tighter" />
 
         <div className="max-w-4xl mx-auto relative">

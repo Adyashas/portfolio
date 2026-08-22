@@ -1,7 +1,8 @@
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { useRef } from 'react';
-import { Trophy, Award, Star, BookOpen } from 'lucide-react';
+import { Trophy, Star, BookOpen } from 'lucide-react';
 import TextReveal from '../components/TextReveal';
+import { BotanicalOverlay } from '../components/Botanical';
 
 const achievements = [
   {
@@ -58,7 +59,6 @@ function Milestone({ achievement, index }: { achievement: typeof achievements[0]
   const y = useTransform(smoothProgress, [0, 1], [100, 0]);
   const scaleIn = useTransform(smoothProgress, [0, 1], [0.8, 1]);
   const opacityIn = useTransform(smoothProgress, [0, 1], [0, 1]);
-  const blurRawIn = useTransform(smoothProgress, [0, 1], [10, 0]);
   
   // Exit animations (fading into background)
   const scaleOut = useTransform(smoothLeave, [0, 1], [1, 0.9]);
@@ -116,8 +116,9 @@ export default function Achievements() {
   const height = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
 
   return (
-    <section id="achievements" ref={containerRef} className="py-32 relative min-h-[300vh]">
-      <div className="container mx-auto px-6">
+    <section id="achievements" ref={containerRef} className="py-32 relative min-h-[300vh] overflow-hidden">
+      <BotanicalOverlay density="medium" position="achievements" />
+      <div className="container mx-auto px-6 relative z-10">
         
         <div className="flex justify-center mb-40">
           <TextReveal text="My Journey." type="chars" className="text-5xl md:text-8xl font-bold tracking-tighter" />

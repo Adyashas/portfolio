@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { Mail, Users, Code2, ArrowUpRight } from 'lucide-react';
 import TextReveal from '../components/TextReveal';
+import { BotanicalOverlay } from '../components/Botanical';
 
 export default function Contact() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -16,6 +17,7 @@ export default function Contact() {
 
   return (
     <section id="contact" ref={containerRef} className="min-h-[120vh] relative flex items-center justify-center overflow-hidden z-10">
+      <BotanicalOverlay density="dense" position="contact" />
       
       {/* Particles/Stars effect triggered by scroll */}
       <motion.div 

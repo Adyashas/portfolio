@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { cn } from '../utils/cn';
 import TextReveal from '../components/TextReveal';
+import { BotanicalOverlay } from '../components/Botanical';
 
 const skillCategories = [
   {
@@ -30,7 +31,8 @@ export default function Skills() {
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
 
   return (
-    <section id="skills" className="min-h-screen py-32 flex flex-col justify-center relative z-10">
+    <section id="skills" className="min-h-screen py-32 flex flex-col justify-center relative z-10 overflow-hidden">
+      <BotanicalOverlay density="particles" position="skills" />
       <div className="container mx-auto px-6 relative z-10">
         <TextReveal text="Technical Arsenal" className="text-4xl md:text-7xl font-bold mb-24 text-center tracking-tighter" />
 

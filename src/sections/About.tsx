@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import TextReveal from '../components/TextReveal';
+import { BotanicalOverlay } from '../components/Botanical';
 
 export default function About() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -14,6 +15,7 @@ export default function About() {
 
   return (
     <section id="about" ref={containerRef} className="min-h-screen flex items-center py-32 relative z-10 overflow-hidden">
+      <BotanicalOverlay density="medium" position="about" />
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           
