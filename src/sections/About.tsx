@@ -91,11 +91,12 @@ export default function About() {
                 onMouseLeave={handleMouseLeave}
                 className="relative w-full max-w-lg aspect-[4/5] rounded-none overflow-hidden glass pixel-border p-3 group will-change-transform cursor-crosshair"
               >
-                {/* PIXELATED IMAGE (Default) */}
+                {/* PIXELATED IMAGE (Default) - Tweak scale and translate to align with original */}
                 <img 
                   src="/about-pixelated.jpg"
                   alt="Adyasha Pixelated"
                   className="w-full h-full object-cover rounded-none group-hover:scale-110 transition-transform duration-1000"
+                  style={{ transform: 'scale(1) translate(0px, 0px)' }}
                 />
 
                 {/* ORIGINAL IMAGE (Revealed on hover inside circle) */}
