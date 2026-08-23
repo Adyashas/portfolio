@@ -95,7 +95,7 @@ export default function About() {
                 <img 
                   src="/about-pixelated.jpg"
                   alt="Adyasha Pixelated"
-                  className="w-full h-full object-cover rounded-none filter contrast-125 brightness-90 group-hover:scale-110 transition-transform duration-1000"
+                  className="w-full h-full object-cover rounded-none group-hover:scale-110 transition-transform duration-1000"
                 />
 
                 {/* ORIGINAL IMAGE (Revealed on hover inside circle) */}
@@ -111,13 +111,10 @@ export default function About() {
                     <img 
                       src="/about-original.jpg"
                       alt="Adyasha Original" 
-                      className="w-full h-full object-cover rounded-none filter contrast-125 brightness-90 group-hover:scale-110 transition-transform duration-1000"
+                      className="w-full h-full object-cover rounded-none group-hover:scale-110 transition-transform duration-1000"
                     />
                   </motion.div>
                 )}
-                
-                {/* Gradient overlay for ambient glow inside card */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-violet-500/30 to-cyan-500/30 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-20" />
               </motion.div>
             
             {/* Ambient glow behind image */}
