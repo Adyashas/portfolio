@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef, useState, useEffect } from 'react';
+import { motion, useScroll, useTransform, useMotionValue, useSpring, useMotionTemplate } from 'framer-motion';
 import TextReveal from '../components/TextReveal';
 import { BotanicalOverlay } from '../components/Botanical';
 
@@ -12,6 +12,46 @@ export default function About() {
   });
 
   const y = useTransform(scrollYProgress, [0, 1], [150, -150]);
+
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+    setIsMobile(!mediaQuery.matches);
+    
+    const listener = (e: MediaQueryListEvent) => setIsMobile(!e.matches);
+    mediaQuery.addEventListener('change', listener);
+    return () => mediaQuery.removeEventListener('change', listener);
+  }, []);
+
+  const mouseX = useMotionValue(250);
+  const mouseY = useMotionValue(250);
+
+  const springConfig = { damping: 25, stiffness: 200, mass: 0.5 };
+  const smoothX = useSpring(mouseX, springConfig);
+  const smoothY = useSpring(mouseY, springConfig);
+  const maskOpacity = useSpring(0, { damping: 30, stiffness: 200 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (isMobile) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set(e.clientX - rect.left);
+    mouseY.set(e.clientY - rect.top);
+  };
+
+  const handleMouseEnter = () => {
+    if (isMobile) return;
+    maskOpacity.set(1);
+  };
+
+  const handleMouseLeave = () => {
+    if (isMobile) return;
+    maskOpacity.set(0);
+    mouseX.set(250);
+    mouseY.set(250);
+  };
+
+  const maskImage = useMotionTemplate`radial-gradient(circle 120px at ${smoothX}px ${smoothY}px, black 0%, black 85%, transparent 100%)`;
 
   return (
     <section id="about" ref={containerRef} className="min-h-screen flex items-center py-32 relative z-10 overflow-hidden">
@@ -41,20 +81,44 @@ export default function About() {
             </motion.div>
           </div>
 
-          <div className="order-1 lg:order-2 flex justify-center relative perspective-1000">
-            <motion.div
-              style={{ y }}
-              whileHover={{ rotateY: 15, rotateX: -5, scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              className="relative w-full max-w-lg aspect-[4/5] rounded-none overflow-hidden glass pixel-border p-3 group will-change-transform"
-            >
-              <div className="absolute inset-0 bg-gradient-to-tr from-violet-500/30 to-cyan-500/30 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-              <img 
-                src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80" 
-                alt="Adyasha" 
-                className="w-full h-full object-cover rounded-none filter contrast-125 brightness-90 group-hover:scale-110 transition-transform duration-1000"
-              />
-            </motion.div>
+            <div className="flex justify-center items-center relative perspective-1000 order-1 lg:order-2">
+              <motion.div
+                style={{ y }}
+                whileHover={{ rotateY: 15, rotateX: -5, scale: 1.05 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                onMouseMove={handleMouseMove}
+                onMouseEnter={handleMouseEnter}
+                onMouseLeave={handleMouseLeave}
+                className="relative w-full max-w-lg aspect-[4/5] rounded-none overflow-hidden glass pixel-border p-3 group will-change-transform cursor-crosshair"
+              >
+                {/* PIXELATED IMAGE (Default) */}
+                <img 
+                  src="/about-pixelated.jpg"
+                  alt="Adyasha Pixelated"
+                  className="w-full h-full object-cover rounded-none filter contrast-125 brightness-90 group-hover:scale-110 transition-transform duration-1000"
+                />
+
+                {/* ORIGINAL IMAGE (Revealed on hover inside circle) */}
+                {!isMobile && (
+                  <motion.div
+                    className="absolute inset-3 z-10 pointer-events-none"
+                    style={{ 
+                      opacity: maskOpacity,
+                      WebkitMaskImage: maskImage,
+                      maskImage: maskImage,
+                    }}
+                  >
+                    <img 
+                      src="/about-original.jpg"
+                      alt="Adyasha Original" 
+                      className="w-full h-full object-cover rounded-none filter contrast-125 brightness-90 group-hover:scale-110 transition-transform duration-1000"
+                    />
+                  </motion.div>
+                )}
+                
+                {/* Gradient overlay for ambient glow inside card */}
+                <div className="absolute inset-0 bg-gradient-to-tr from-violet-500/30 to-cyan-500/30 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-20" />
+              </motion.div>
             
             {/* Ambient glow behind image */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-[140%] bg-violet-600/20 blur-[120px] -z-10 rounded-full" />
